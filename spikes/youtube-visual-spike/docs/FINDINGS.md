@@ -236,9 +236,29 @@ was on it.
 against badly tuned thresholds, and the thing that makes a red run in the
 coverage filmstrip mean something.
 
-**Persistence.** A change must still be present two samples (0.4 s) later. This
-is what makes a moving mouse pointer and a blinking caret free: they change
-pixels and then change them back.
+**Persistence *and* settling — two different questions.** A candidate must
+answer yes to both:
+
+| question | test | rejects |
+|---|---|---|
+| has the change stuck? | `before → now` must still differ | a blinking caret, a mouse pointer passing through |
+| has it settled? | `moment of change → now` must **not** differ | a speaker's head and mouth, which never stop moving |
+
+Persistence alone is not enough, and this was measured the hard way. A talking
+head passes the persistence test on nearly every sample — the head *is* still
+displaced 0.4 s later — so with persistence alone the talking-head video
+produced **104 candidates for 6 information states**, which is precisely the
+"endless almost identical pictures of the speaker" failure the brief warns
+about. Adding the settling test took it to 48. A slide change, a new diagram
+element or an opened dialog reaches a new state and holds it; continuous motion
+never does.
+
+**Drift needs a hold, not just a settle.** Reversible motion and genuine
+accretion both drift away from the last kept frame — but only accretion pauses.
+Requiring the picture to have been continuously still for 1.5 s before a drift
+candidate can fire took the talking head from 48 candidates to **15**, with no
+loss of recall anywhere: a speaker never holds still that long, while a
+whiteboard pauses between strokes and a slide is static indefinitely.
 
 ### 3.3 Frame selection
 
@@ -262,15 +282,21 @@ Measured effect: hard cuts settle at **+0.4 s**, 0.8 s crossfades at **+0.8 to
 
 ### 3.4 Deduplication
 
-A candidate is dropped only when it is similar by **both** measures — perceptual
-hash distance ≤ 5/64 **and** changed area ≤ 1.2%.
+A candidate is a duplicate when the difference between it and an already-kept
+frame **would not itself have counted as a change**. Deduplication reuses the
+detector's own comparison and thresholds rather than carrying a second set.
 
-The `and` is the whole design. A repeated shot of the same slide is low on both.
-A progressive diagram step has a *low hash distance* (the layout barely moves)
-but a clearly non-zero changed area, so it survives. Using hash distance alone
-would collapse "diagram with two boxes" into "diagram with six boxes" and destroy
-exactly what the pipeline exists to capture — asserted in
-`tests/test_spike.py::test_dedup_keeps_progressive_diagram_steps`.
+That is not just tidiness. The original design used separate dedup thresholds
+(hash distance ≤ 5/64 *and* changed area ≤ 1.2%) and the two definitions
+drifted apart: a genuine diagram step measuring 0.0098 changed area was silently
+dropped as a duplicate because it fell under the 0.012 dedup threshold, while
+the detector had correctly called it a change. One definition of "new visual
+information" cannot disagree with itself.
+
+The asymmetry the brief demands still holds, and is asserted in
+`tests/test_spike.py::test_dedup_keeps_progressive_diagram_steps`: a repeated
+shot of the same slide collapses, while "diagram with two boxes" and "diagram
+with six boxes" stay separate.
 
 ---
 
@@ -292,11 +318,14 @@ detection constant.
 | `min_component_area_fraction` | 0.0025 | ~0.25% of frame |
 | `min_component_extent` | 0.20 | rejects scattered speckle |
 | `persistence_samples` | 2 | 0.4 s |
+| `min_evidence_area` | 0.0008 | hash/edge signals need pixel corroboration |
+| `component_merge_kernel` | 9×3 | merges glyphs into text blocks |
 | `drift.changed_area_fraction` | 0.020 | vs the last emitted frame |
+| `drift.hold_s` | 1.5 | the picture must hold still this long first |
 | `erasure.ink_drop_fraction` | 0.35 | relative drop |
 | `safety_sampling.max_gap_s` | 45 | coverage floor |
 | `frame_selection.settle_min_s` / `max` | 0.25 / 2.5 | never the transition frame itself |
-| `dedup.phash_distance` / `changed_area` | 0.078 (5/64) / 0.012 | **both** must hold |
+| `dedup` | reuses `within_scene` | one definition of "changed", not two |
 
 ---
 
@@ -414,3 +443,27 @@ extractor, a licensed API, user-supplied files — one directory changes.
    defaults disagreed with 0.7.1's actual signatures (`HashDetector` threshold is
    0.395, not 0.35; `HistogramDetector` 0.05, not 0.20). Introspecting the
    installed package took a minute and prevented mis-tuned baselines.
+8. **Perceptual hashing is meaningless on a near-uniform frame.** Every
+   low-frequency DCT coefficient sits at ~0, so noise decides each bit. Measured
+   on a *static* blank whiteboard, consecutive pHash distances averaged **0.165**
+   and crossed the 0.125 threshold on **12 of 14 frame pairs**; on static
+   content-bearing frames the same measurement gives **0.009**. Untreated, this
+   produced seven candidates of an empty whiteboard. Hash and edge signals now
+   only count when the pixels corroborate them.
+9. **A line of text is not one blob.** A single handwritten line fragments into
+   **28 connected components** — one per glyph — so a largest-component test sees
+   a letter and rejects it, and no single tile gets "hot" either because the ink
+   is spread thinly. A short horizontal dilation applied *after* the speckle-
+   removing opening merges glyphs into text blocks (28 components → 4) without
+   resurrecting noise. Any change metric built for solid UI elements will
+   under-report text unless it does something equivalent.
+10. **A transition to a sparser slide reads as an erasure.** Ink coverage drops
+    just as it does when a whiteboard is wiped, so the pre-erasure branch fired
+    and — because the merge step had collapsed the two events into one — the
+    pipeline captured the *outgoing* slide and lost the incoming one entirely.
+    Pre-erasure events point backwards in time and every other event points
+    forwards, so they must never be merged with each other.
+11. **The frame-selection direction has to follow the event's intent.** A
+    pre-erasure capture pushed through a forward-looking settle search reliably
+    lands on the wiped board — the exact content the event exists to avoid
+    losing. Events that mean "the state before this" need a backward search.

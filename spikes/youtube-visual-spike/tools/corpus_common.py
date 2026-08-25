@@ -12,7 +12,7 @@ import subprocess
 from dataclasses import dataclass, field, asdict
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageFont
 
 WIDTH = 1280
 HEIGHT = 720

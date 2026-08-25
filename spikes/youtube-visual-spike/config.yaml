@@ -58,9 +58,22 @@ within_scene:               # Category B: meaningful change inside a scene
   global_drift_tile_fraction: 0.40  # most tiles warm + none hot = exposure drift
   min_component_area_fraction: 0.0025
   min_component_extent: 0.20        # area/bbox — rejects scattered noise speckle
+  # A line of text fragments into one component per glyph — measured, 28 of them
+  # for a single handwritten line — so a largest-component test sees only a
+  # letter. A short horizontal dilation merges glyphs into a text block before
+  # components are measured. It is applied AFTER the opening that removes
+  # speckle, so it cannot resurrect noise.
+  component_merge_kernel: [9, 3]
   persistence_samples: 2            # change must still be there N samples later
   phash_distance_threshold: 0.125   # 8/64 bits
   edge_density_delta: 0.010
+  # Perceptual hashing is meaningless on a near-uniform frame: every
+  # low-frequency DCT coefficient sits at ~0, so noise decides each bit.
+  # Measured on a static blank whiteboard, consecutive phash distances average
+  # 0.165 and exceed the 0.125 threshold on 12 of 14 frame pairs, against 0.009
+  # on static content-bearing frames. So the hash and edge signals only count
+  # when the pixels agree that something actually changed.
+  min_evidence_area: 0.0008
 
 drift:
   # Accumulated change measured against the LAST KEPT FRAME, not the previous
@@ -69,6 +82,12 @@ drift:
   enabled: true
   changed_area_fraction: 0.020
   phash_distance: 0.090
+  # The picture must have been holding still for this long before drift counts.
+  # Reversible motion and genuine accretion both drift away from the last kept
+  # frame; only accretion pauses. A speaker's head and mouth never hold still
+  # for a second and a half, so their pose changes stop registering as new
+  # information, while a whiteboard pauses between strokes and still does.
+  hold_s: 1.5
 
 erasure:
   # A large drop in ink coverage means content is about to be lost forever, so
@@ -95,13 +114,19 @@ frame_selection:
   # mean luma directly misfires on exactly the content this pipeline targets:
   # a white slide deck sits at mean luma ~239, and a dark IDE theme sits near
   # the floor, so an absolute-luma test marks every frame as a fade.
-  fade_contrast_ratio: 0.60 # relative to the settled contrast later in the window
-  fade_min_contrast: 6.0    # absolute floor: a near-uniform frame is always a fade
+  # Relative to the settled contrast later in the window. There is deliberately
+  # NO absolute contrast floor: a legitimately near-uniform frame — a wiped
+  # whiteboard, a blank slide, a plain title card — is *content*, not a fade,
+  # and an absolute floor classifies it as one. Measured: a wiped whiteboard
+  # sits at contrast 5.5, under any floor low enough to be useful.
+  fade_contrast_ratio: 0.60
 
 dedup:
+  # A candidate is a duplicate when the difference between it and an
+  # already-kept frame would not itself have counted as a change — the same
+  # test, and the same thresholds, as within_scene above. Keeping one
+  # definition of "new visual information" avoids the two drifting apart.
   enabled: true
-  phash_distance: 0.078     # 5/64 bits
-  changed_area_fraction: 0.012
   compare_last_n: 6
 
 output:
@@ -111,3 +136,9 @@ output:
   thumb_width: 380
   filmstrip_interval_s: 5
   filmstrip_thumb_width: 96
+  # A filmstrip cell counts as covered when some retained candidate LOOKS like
+  # it, not when one happens to sit nearby in time. Time proximity is the wrong
+  # test: a slide on screen for 14s is fully represented by one candidate, but
+  # by a time test 13 of its 14 seconds would read as a gap, and the view that
+  # is supposed to reveal missed content would be red everywhere.
+  coverage_phash_threshold: 0.16

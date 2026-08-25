@@ -180,12 +180,15 @@ def build_contact_sheet(out_dir: Path, *, asset, frames: list, rejected: list,
 
     cells = []
     for cell in filmstrip:
-        near = any(abs(t - cell["t"]) <= cell["interval"] / 2 + 0.01 for t in kept_times)
-        cls = "cell hit" if near else "cell gap"
+        covered = cell.get("covered", False)
+        cls = "cell hit" if covered else "cell gap"
+        dist = cell.get("distance", 1.0)
+        title = (f"{_fmt_ts(cell['t'])} — nearest candidate {cell.get('nearest', '?')} "
+                 f"at perceptual distance {dist:.3f}")
         cells.append(f"""
-        <div class="{cls}">
+        <div class="{cls}" title="{html.escape(title)}">
           <img src="{html.escape(cell['file'])}" loading="lazy"
-               alt="filmstrip at {_fmt_ts(cell['t'])}">
+               alt="{html.escape(title)}">
           <div class="bar"></div><div class="t">{_fmt_ts(cell['t'])}</div>
         </div>""")
 
@@ -237,11 +240,17 @@ def build_contact_sheet(out_dir: Path, *, asset, frames: list, rejected: list,
 
 <h2>Coverage filmstrip — where the gaps are</h2>
 <p class="sub">A uniform sample every {run_meta.get('filmstrip_interval_s', 5)}s across the whole
-video. Green means a candidate was retained near that moment, red means none was.
-A red run is where a missed visual state would hide.</p>
+video. A cell is green when some retained candidate <em>looks like</em> it
+(perceptual distance &le; {run_meta.get('coverage', {}).get('phash_threshold', 0.16)}), not merely
+when one sits nearby in time — so red means this moment&rsquo;s content is not
+represented anywhere in the candidate set. Hover a cell for its nearest
+candidate and distance. Covered:
+<strong>{run_meta.get('coverage', {}).get('cells_covered', 0)} /
+{run_meta.get('coverage', {}).get('filmstrip_cells', 0)}</strong>
+({run_meta.get('coverage', {}).get('coverage_fraction', 0) * 100:.0f}%).</p>
 <div class="film">{''.join(cells)}</div>
-<p class="legend"><span class="sw" style="background:#15803d"></span>covered
-<span class="sw" style="background:#b91c1c"></span>no candidate nearby</p>
+<p class="legend"><span class="sw" style="background:#15803d"></span>represented in the candidate set
+<span class="sw" style="background:#b91c1c"></span>not represented — check these</p>
 
 <h2>Detector signal over time</h2>
 {_score_svg(trace, kept_times, duration)}

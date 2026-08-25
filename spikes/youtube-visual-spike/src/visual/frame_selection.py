@@ -42,9 +42,17 @@ def _pct_changed(a: np.ndarray, b: np.ndarray, tolerance: int, kernel: int) -> f
     return float(mask.sum()) / mask.size
 
 
-def select_frame(src, event_t: float, cfg) -> SelectedFrame | None:
-    """Pick the representative frame for a change detected at `event_t`."""
+def select_frame(src, event_t: float, cfg, direction: str = "after") -> SelectedFrame | None:
+    """Pick the representative frame for a change detected at `event_t`.
+
+    `direction="before"` searches *backwards* instead, for events whose whole
+    purpose is the state that existed before the change — a pre-erasure capture.
+    Searching forwards there would reliably capture the wiped board rather than
+    what was on it, which is the exact opposite of what the event is for.
+    """
     f = cfg.frame_selection
+    if direction == "before":
+        return _select_before(src, event_t, cfg)
     start = max(0.0, event_t - 0.2)
     end = event_t + f.settle_max_s
     frames = decode_window(src, start, end, f.window_fps,
@@ -81,7 +89,7 @@ def select_frame(src, event_t: float, cfg) -> SelectedFrame | None:
     # every frame of the target content as a fade.
     tail = max(1, len(contrasts) // 3)
     baseline = float(np.median(contrasts[-tail:])) or 1.0
-    in_fade = (contrasts < f.fade_contrast_ratio * baseline) | (contrasts < f.fade_min_contrast)
+    in_fade = contrasts < f.fade_contrast_ratio * baseline
 
     first_allowed = 0
     for i, (ts, _img) in enumerate(frames):
@@ -137,3 +145,54 @@ def select_frame(src, event_t: float, cfg) -> SelectedFrame | None:
             "window_frames": len(frames),
         },
     )
+
+
+def _select_before(src, event_t: float, cfg) -> SelectedFrame | None:
+    """Take the last settled frame at or before `event_t`.
+
+    Used for pre-erasure capture. The content is known to have been on screen
+    and stable right up to the change, so the newest frame in the stable run
+    that ends at the event is the best record of it.
+    """
+    f = cfg.frame_selection
+    frames = decode_window(src, max(0.0, event_t - f.settle_max_s),
+                           event_t + 1.0 / f.window_fps, f.window_fps,
+                           max_height=cfg.output.max_frame_height)
+    frames = [(ts, img) for ts, img in frames if ts <= event_t + 1e-3]
+    if not frames:
+        return None
+
+    smalls = [prepare(cv2.resize(img, (cfg.proxy.width,
+                                       int(img.shape[0] * cfg.proxy.width / img.shape[1])),
+                                 interpolation=cv2.INTER_AREA),
+                      cfg.within_scene.blur_kernel)
+              for _ts, img in frames]
+    deltas = [
+        _pct_changed(smalls[i - 1], smalls[i],
+                     cfg.within_scene.pixel_delta_tolerance, f.morph_open_kernel)
+        for i in range(1, len(smalls))
+    ]
+    # walk backwards from the event while the picture is unchanged
+    lo = len(smalls) - 1
+    while lo > 0 and deltas[lo - 1] < f.stability_pixel_fraction:
+        lo -= 1
+    scores = [sharpness(smalls[i]) for i in range(lo, len(smalls))]
+    best = lo + int(np.argmax(scores)) if scores else len(smalls) - 1
+
+    ts, img = frames[best]
+    return SelectedFrame(
+        requested_t=round(event_t, 3),
+        timestamp=round(ts, 3),
+        image=img,
+        small_gray=smalls[best],
+        selection={
+            "strategy": "pre_change_last_stable",
+            "settle_offset_s": round(ts - event_t, 3),
+            "stable_run_s": round((len(smalls) - lo) / f.window_fps, 3),
+            "sharpness": round(float(scores[best - lo]) if scores else 0.0, 2),
+            "fade_skipped": False,
+            "mean_luma": round(float(smalls[best].mean()), 2),
+            "window_frames": len(frames),
+        },
+    )
+

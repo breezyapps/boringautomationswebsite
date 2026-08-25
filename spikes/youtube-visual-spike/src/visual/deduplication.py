@@ -4,20 +4,21 @@ The hard requirement is asymmetric: collapsing three shots of the same slide is
 worth doing, but collapsing "diagram with two boxes" into "diagram with six
 boxes" destroys exactly the progressive detail this pipeline exists to capture.
 
-So a candidate is only dropped when it is similar by BOTH measures — a small
-perceptual-hash distance AND a small changed area. A progressive diagram step
-has a low hash distance (the layout barely moves) but a clearly non-zero
-changed area, so it survives. A re-shot of the same slide is low on both.
+The rule is therefore the same one the detector uses: a candidate is a duplicate
+when the difference between it and an already-kept frame **would not have
+counted as a change in the first place**. That keeps one definition of "new
+visual information" instead of two threshold families that can disagree — and
+they did disagree: a separate changed-area threshold of 0.012 silently dropped a
+genuine diagram step measuring 0.0098.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 
-import cv2
 import numpy as np
 
-from .metrics import phash, phash_distance
+from .metrics import compare, is_significant, phash
 
 
 @dataclass
@@ -43,13 +44,12 @@ class Deduplicator:
 
         best = DedupVerdict(False, phash_distance=1.0, changed_area=1.0)
         for kept_id, kept_gray, kept_hash in self._kept[-self.keep_last:]:
-            pd = phash_distance(kept_hash, h)
             if kept_gray.shape != small_gray.shape:
                 continue
-            mask = (cv2.absdiff(kept_gray, small_gray)
-                    > self.cfg.within_scene.pixel_delta_tolerance)
-            area = float(mask.sum()) / mask.size
-            if pd <= self.cfg.dedup.phash_distance and area <= self.cfg.dedup.changed_area_fraction:
+            m = compare(kept_gray, small_gray, self.cfg, kept_hash, h)
+            pd, area = m.phash_distance, m.changed_area
+            significant, _reasons = is_significant(m, self.cfg)
+            if not significant:
                 return DedupVerdict(True, kept_id, round(pd, 4), round(area, 5))
             if pd < best.phash_distance:
                 best = DedupVerdict(False, kept_id, round(pd, 4), round(area, 5))

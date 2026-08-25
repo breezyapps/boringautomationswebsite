@@ -28,18 +28,22 @@ import glob
 import json
 from pathlib import Path
 
-TOLERANCE = 2.0
+# Tolerance is deliberately tight. The ground truth here is exact by
+# construction (the corpus generator knows precisely when each state is on
+# screen) and every saved frame carries its true presentation timestamp, so a
+# candidate should be credited to the state that is ACTUALLY ON SCREEN at that
+# moment. A wide window would let one frame near a boundary be credited to both
+# the state before it and the state after it, inflating recall in the one
+# direction this evaluation must not be generous about.
+#
+# Use a wider value (~2s) only for human-annotated ground truth, where the
+# annotated boundaries are themselves imprecise.
+TOLERANCE = 0.25
 
 
 def _match(t: float, occurrences, tol: float) -> bool:
-    for start, end in occurrences:
-        if end - start < 3.0:
-            mid = (start + end) / 2.0
-            if abs(t - mid) <= tol:
-                return True
-        elif start - tol <= t <= end + tol:
-            return True
-    return False
+    """True when the candidate falls inside a window the state is on screen."""
+    return any(start - tol <= t <= end + tol for start, end in occurrences)
 
 
 def evaluate(run_dir: Path, gt_path: Path, tol: float = TOLERANCE) -> dict:

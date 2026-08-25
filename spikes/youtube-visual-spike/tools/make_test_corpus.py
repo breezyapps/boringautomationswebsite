@@ -30,7 +30,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from corpus_common import (  # noqa: E402
-    ACCENT, ACCENT2, AMBER, DARK, GREEN, GREY, INK, LIGHT,
+    ACCENT, ACCENT2, AMBER, GREEN, GREY, INK, LIGHT,
     FPS, HEIGHT, WIDTH,
     GroundTruth, VideoBuilder,
     arrow, bar_chart, blank, box, bullet_list, font, line_chart, text,

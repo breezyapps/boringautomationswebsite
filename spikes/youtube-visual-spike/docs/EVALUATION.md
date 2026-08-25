@@ -50,10 +50,18 @@ match(t, i)  ⇔  ∃ (start, end) ∈ occurrences(i) :  start − τ ≤ t ≤ 
 For states on screen for less than 3 seconds the window collapses to `±τ` around
 the midpoint, so a brief state cannot be trivially matched by a distant frame.
 
-**τ = 2.0 s.** The pipeline deliberately shifts a captured frame up to ~2.5 s
-later than the detected change while it waits for the picture to settle, so the
-tolerance has to absorb that; matching is against the whole interval the state is
-genuinely on screen, not against its onset.
+**τ = 0.25 s**, and this is deliberately tight. The ground truth is exact by
+construction, and every saved frame carries its true presentation timestamp, so a
+candidate should be credited to the state that is *actually on screen* at that
+moment. Matching is against the whole interval a state is on screen — not its
+onset — which already accommodates the pipeline shifting a frame up to ~2.5 s
+later while it waits for the picture to settle.
+
+A wide tolerance would be the dangerous kind of generous here: with ±2 s, a
+single frame near a boundary is credited to *both* the state before it and the
+state after it, which inflates recall in exactly the direction this evaluation
+must not flatter. Use ~2 s only for human-annotated ground truth, where the
+annotated boundaries are themselves imprecise.
 
 | Metric | Definition |
 |---|---|

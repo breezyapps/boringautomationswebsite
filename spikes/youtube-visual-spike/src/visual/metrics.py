@@ -154,13 +154,17 @@ def compare(prev_gray: np.ndarray, gray: np.ndarray, cfg,
 
     # --- largest connected change blob, and how solid it is ---
     if mask.any():
-        n_labels, _labels, stats, _cent = cv2.connectedComponentsWithStats(mask, connectivity=8)
+        merged = mask
+        mk = getattr(w, "component_merge_kernel", None)
+        if mk:
+            merged = cv2.dilate(mask, cv2.getStructuringElement(cv2.MORPH_RECT, tuple(mk)))
+        n_labels, _labels, stats, _cent = cv2.connectedComponentsWithStats(merged, connectivity=8)
         if n_labels > 1:
             areas = stats[1:, cv2.CC_STAT_AREA]
             idx = int(np.argmax(areas)) + 1
             area = float(stats[idx, cv2.CC_STAT_AREA])
             bbox = float(stats[idx, cv2.CC_STAT_WIDTH] * stats[idx, cv2.CC_STAT_HEIGHT])
-            m.component_area = area / mask.size
+            m.component_area = area / merged.size
             m.component_extent = area / bbox if bbox > 0 else 0.0
 
     if prev_hash is not None and cur_hash is not None:
@@ -184,7 +188,13 @@ def _classify(m: ChangeMetrics, w) -> str:
         return "none"
     if m.hot_tile_fraction >= w.global_drift_tile_fraction:
         return "cut"
-    if m.hot_tiles > 0 and m.component_area >= w.min_component_area_fraction \
+    # Deliberately NOT gated on a tile being "hot". Text and line art spread
+    # thinly across many tiles without pushing any single tile's mean delta over
+    # the threshold — a whole handwritten line leaves every tile cold. The
+    # connected-component area and extent tests are the real noise
+    # discriminator; compression noise leaves no component at all once the
+    # opening has run.
+    if m.component_area >= w.min_component_area_fraction \
             and m.component_extent >= w.min_component_extent:
         return "local"
     if m.hot_tiles == 0 and m.mean_delta > w.pixel_delta_tolerance * 0.5:
@@ -206,8 +216,14 @@ def is_significant(m: ChangeMetrics, cfg) -> tuple[bool, list[str]]:
         reasons.append("whole_frame_change")
     if m.kind == "local":
         reasons.append("localised_change")
-    if m.phash_distance >= w.phash_distance_threshold:
-        reasons.append("perceptual_change")
-    if m.edge_delta >= w.edge_density_delta:
-        reasons.append("edge_density_change")
+
+    # The hash and edge signals only count when the pixels corroborate them.
+    # Without this gate a static near-uniform frame (a wiped whiteboard, a blank
+    # slide) fires `perceptual_change` on almost every comparison, because its
+    # perceptual hash is decided by noise rather than by content.
+    if m.changed_area >= w.min_evidence_area:
+        if m.phash_distance >= w.phash_distance_threshold:
+            reasons.append("perceptual_change")
+        if m.edge_delta >= w.edge_density_delta:
+            reasons.append("edge_density_change")
     return bool(reasons), reasons

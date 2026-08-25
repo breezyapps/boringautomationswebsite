@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from src.config import Config                                    # noqa: E402
 from src.errors import InvalidYouTubeUrl                          # noqa: E402
 from src.visual.metrics import (                                  # noqa: E402
-    ChangeMetrics, compare, is_significant, phash, phash_distance, prepare,
+    compare, is_significant, phash, phash_distance, prepare,
 )
 from src.youtube.url import extract_video_id                      # noqa: E402
 from src.youtube.video_source import _classify                    # noqa: E402

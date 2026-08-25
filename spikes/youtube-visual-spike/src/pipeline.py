@@ -45,6 +45,34 @@ from .visual.visual_change_detection import (
 log = logging.getLogger(__name__)
 
 
+def _score_coverage(cells: list, kept_frames: list, out_dir: Path, threshold: float) -> list:
+    """Mark each filmstrip cell covered/uncovered by visual similarity.
+
+    This is what makes the coverage view a false-negative detector rather than
+    decoration: a cell that looks like nothing in the candidate set is content
+    the downstream model would never see.
+    """
+    from .visual.metrics import phash, phash_distance
+
+    kept_hashes = []
+    for f in kept_frames:
+        img = cv2.imread(str(out_dir / f["file"]), cv2.IMREAD_GRAYSCALE)
+        if img is not None:
+            kept_hashes.append((f["id"], phash(img)))
+    for cell in cells:
+        img = cv2.imread(str(out_dir / cell["file"]), cv2.IMREAD_GRAYSCALE)
+        if img is None or not kept_hashes:
+            cell["covered"], cell["distance"], cell["nearest"] = False, 1.0, ""
+            continue
+        h = phash(img)
+        fid, dist = min(((i, phash_distance(kh, h)) for i, kh in kept_hashes),
+                        key=lambda x: x[1])
+        cell["distance"] = round(dist, 4)
+        cell["nearest"] = fid
+        cell["covered"] = dist <= threshold
+    return cells
+
+
 def _build_filmstrip(src: Path, out_dir: Path, interval: float, width: int) -> list:
     """Uniform thumbnails across the whole video, for the coverage view."""
     strip_dir = out_dir / "frames" / "filmstrip"
@@ -105,7 +133,8 @@ def run_visual_pipeline(asset, out_dir: Path, cfg: Config, diagnostic: bool = Fa
 
     index = 0
     for ev in events:
-        selected = select_frame(asset.local_path, ev.timestamp, cfg)
+        direction = "before" if "pre_erasure" in ev.reasons else "after"
+        selected = select_frame(asset.local_path, ev.timestamp, cfg, direction)
         if selected is None:
             rejected_records.append({
                 "timestamp": ev.timestamp, "reason": "decode_failed_at_timestamp",
@@ -142,6 +171,7 @@ def run_visual_pipeline(asset, out_dir: Path, cfg: Config, diagnostic: bool = Fa
             "origin": ev.origin,
             "metrics": ev.metrics,
             "selection": selected.selection,
+            "direction": direction,
             "dedup": {"nearest_phash_distance": verdict.phash_distance,
                       "nearest_kept": verdict.duplicate_of},
             "width": int(image.shape[1]),
@@ -226,6 +256,16 @@ def analyse(source, out_dir: Path, cfg: Config, diagnostic: bool = False,
     filmstrip = _build_filmstrip(asset.local_path, out_dir,
                                  cfg.output.filmstrip_interval_s,
                                  cfg.output.filmstrip_thumb_width)
+    filmstrip = _score_coverage(filmstrip, visual["frames"], out_dir,
+                                cfg.output.coverage_phash_threshold)
+    uncovered = [c for c in filmstrip if not c["covered"]]
+    visual["run_meta"]["coverage"] = {
+        "filmstrip_cells": len(filmstrip),
+        "cells_covered": len(filmstrip) - len(uncovered),
+        "coverage_fraction": round(1 - len(uncovered) / len(filmstrip), 4) if filmstrip else 0.0,
+        "uncovered_timestamps": [c["t"] for c in uncovered][:80],
+        "phash_threshold": cfg.output.coverage_phash_threshold,
+    }
     visual["run_meta"]["filmstrip_interval_s"] = cfg.output.filmstrip_interval_s
     visual["run_meta"]["transcript_available"] = transcript is not None
     visual["run_meta"]["total_seconds"] = round(time.time() - started, 2)
