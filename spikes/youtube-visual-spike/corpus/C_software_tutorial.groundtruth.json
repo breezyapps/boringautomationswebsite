@@ -1,0 +1,195 @@
+{
+  "video_id": "C_software_tutorial",
+  "description": "IDE screen recording",
+  "category": "software_tutorial",
+  "duration": 184.0,
+  "fps": 25,
+  "resolution": [
+    1280,
+    720
+  ],
+  "states": [
+    {
+      "state_id": "C01",
+      "label": "Empty editor, project open",
+      "importance": "high",
+      "occurrences": [
+        [
+          0.0,
+          10.0
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "C02",
+      "label": "First function typed (load)",
+      "importance": "high",
+      "occurrences": [
+        [
+          10.0,
+          24.0
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "C03",
+      "label": "Second function typed (totals)",
+      "importance": "high",
+      "occurrences": [
+        [
+          24.0,
+          40.0
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "C04",
+      "label": "Full script typed",
+      "importance": "high",
+      "occurrences": [
+        [
+          40.0,
+          54.0
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "C05",
+      "label": "File menu open",
+      "importance": "high",
+      "occurrences": [
+        [
+          54.0,
+          60.0
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "C06",
+      "label": "Save As dialog open",
+      "importance": "high",
+      "occurrences": [
+        [
+          60.0,
+          70.0
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "C07",
+      "label": "Saved: tab renamed to report.py",
+      "importance": "high",
+      "occurrences": [
+        [
+          70.0,
+          80.0
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "C08",
+      "label": "Terminal panel opened",
+      "importance": "high",
+      "occurrences": [
+        [
+          80.0,
+          88.0
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "C09",
+      "label": "Command typed in terminal",
+      "importance": "high",
+      "occurrences": [
+        [
+          88.0,
+          96.0
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "C10",
+      "label": "Traceback: KeyError in output",
+      "importance": "high",
+      "occurrences": [
+        [
+          96.0,
+          112.0
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "C11",
+      "label": "Code edited to fix the KeyError",
+      "importance": "high",
+      "occurrences": [
+        [
+          112.0,
+          128.0
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "C12",
+      "label": "Successful run output",
+      "importance": "high",
+      "occurrences": [
+        [
+          128.0,
+          146.0
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "C13",
+      "label": "Settings panel open",
+      "importance": "high",
+      "occurrences": [
+        [
+          146.0,
+          158.0
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "C14",
+      "label": "Light theme applied (whole UI changes)",
+      "importance": "high",
+      "occurrences": [
+        [
+          158.0,
+          172.0
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "C15",
+      "label": "README opened in light theme",
+      "importance": "high",
+      "occurrences": [
+        [
+          172.0,
+          184.0
+        ]
+      ],
+      "note": ""
+    }
+  ],
+  "source_file": "corpus/C_software_tutorial.mp4",
+  "size_bytes": 2843779
+}

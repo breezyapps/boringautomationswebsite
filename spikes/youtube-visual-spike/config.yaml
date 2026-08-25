@@ -1,0 +1,113 @@
+# Every tunable threshold in the pipeline lives here. Nothing in src/ hard-codes
+# a detection constant. Override any value from the command line with
+#   --set within_scene.tile_hot_delta=30
+# so an A/B run never requires editing this file.
+
+video:
+  # Resolution ladder tried in order. Capping height is not just about disk:
+  # when a PO token is missing YouTube tends to strip URLs from the *high*
+  # quality entries first, so a capped request is more likely to succeed.
+  height_ladder: [720, 480, 360]
+  # `tv` currently requires no PO token and still serves classic HTTPS formats
+  # rather than SABR-only ones. Expect to revisit this — see docs/FINDINGS.md.
+  player_clients: [tv, mweb]
+  retries: 3
+  rate_limit_bytes_per_s: 4000000
+  sleep_requests_s: 1
+
+transcript:
+  preferred_languages: [en, en-US, en-GB]
+  allow_translation: true
+  # yt-dlp json3 subtitles are a second, independent code path into YouTube;
+  # a failure in one is not strongly correlated with a failure in the other.
+  enable_ytdlp_fallback: true
+
+proxy:
+  # One downscaled constant-frame-rate copy, decoded once and shared by the
+  # scene detector and the within-scene detector so both see identical frames.
+  width: 480
+  fps: 10
+  crf: 18
+
+scene_detection:            # Category A: conventional scene transitions
+  enabled: true
+  detector: adaptive        # adaptive | content | hash | histogram | none
+  adaptive_threshold: 3.0
+  # Measured on the corpus: with the default weights, delta_hue is the dominant
+  # noise source on desaturated slide/IDE content (median 1.4, p99 35.6) because
+  # hue is numerically unstable near zero saturation. Weighting hue and
+  # saturation to zero and turning ON the edge channel (which ships weighted 0.0)
+  # removes that noise and roughly doubles the hit rate on slides.
+  weights: [0.0, 0.0, 1.0, 1.0]   # delta_hue, delta_sat, delta_lum, delta_edges
+  luma_only: false
+  min_content_val: 5.0
+  window_width: 2
+  content_threshold: 27.0
+  hash_threshold: 0.395     # PySceneDetect 0.7.1 default
+  histogram_threshold: 0.05 # PySceneDetect 0.7.1 default
+  min_scene_len_s: 0.8
+
+within_scene:               # Category B: meaningful change inside a scene
+  enabled: true
+  compare_stride: 2         # compare every Nth proxy frame (10fps/2 = 5Hz)
+  blur_kernel: 5
+  pixel_delta_tolerance: 18 # per-pixel delta below this is treated as noise
+  morph_open_kernel: 3      # erodes cursor/caret-sized specks out of the change mask
+  tile_grid: [16, 9]
+  tile_hot_delta: 22        # per-tile mean abs diff that makes a tile "hot"
+  global_drift_tile_fraction: 0.40  # most tiles warm + none hot = exposure drift
+  min_component_area_fraction: 0.0025
+  min_component_extent: 0.20        # area/bbox — rejects scattered noise speckle
+  persistence_samples: 2            # change must still be there N samples later
+  phash_distance_threshold: 0.125   # 8/64 bits
+  edge_density_delta: 0.010
+
+drift:
+  # Accumulated change measured against the LAST KEPT FRAME, not the previous
+  # sample. This is what catches slow accretion — a whiteboard filling up one
+  # stroke at a time, where every individual sample delta is below threshold.
+  enabled: true
+  changed_area_fraction: 0.020
+  phash_distance: 0.090
+
+erasure:
+  # A large drop in ink coverage means content is about to be lost forever, so
+  # the frame *before* the drop is captured.
+  enabled: true
+  ink_drop_fraction: 0.35
+  min_ink_coverage: 0.005
+
+safety_sampling:            # Category C: long visually stable sections
+  enabled: true
+  max_gap_s: 45
+
+frame_selection:
+  # When false, the frame at settle_min after the event is taken as-is — used
+  # to isolate how much the settle/stability search actually contributes.
+  stability_enabled: true
+  settle_min_s: 0.25        # never take the frame at the transition itself
+  settle_max_s: 2.5
+  window_fps: 10
+  stability_pixel_fraction: 0.006
+  min_stable_run_s: 0.4
+  morph_open_kernel: 3      # erodes cursor/caret-sized specks out of the diff
+  # A fade is a COLLAPSE IN CONTRAST, not an extreme mean luminance. Testing
+  # mean luma directly misfires on exactly the content this pipeline targets:
+  # a white slide deck sits at mean luma ~239, and a dark IDE theme sits near
+  # the floor, so an absolute-luma test marks every frame as a fade.
+  fade_contrast_ratio: 0.60 # relative to the settled contrast later in the window
+  fade_min_contrast: 6.0    # absolute floor: a near-uniform frame is always a fade
+
+dedup:
+  enabled: true
+  phash_distance: 0.078     # 5/64 bits
+  changed_area_fraction: 0.012
+  compare_last_n: 6
+
+output:
+  frame_format: jpg
+  jpeg_quality: 92
+  max_frame_height: 1080
+  thumb_width: 380
+  filmstrip_interval_s: 5
+  filmstrip_thumb_width: 96
