@@ -330,7 +330,9 @@ class LocalFileVideoSource:
         self.cfg = config
         self.log = logger or log
         if not self.path.exists():
-            raise VideoUnavailable(f"{self.path} does not exist.")
+            raise VideoUnavailable(
+                f"{self.path} does not exist.",
+                remedy="Check the path passed to --local.")
 
     def acquire_for_analysis(self, dest_dir: Path) -> VideoAsset:
         meta = probe(self.path)

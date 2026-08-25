@@ -300,6 +300,25 @@ with six boxes" stay separate.
 
 ---
 
+### 3.5 Result of the comparison
+
+Same corpus, same ground truth, same matching code; only the configuration
+varies. Full detail in `docs/TEST_REPORT.md`.
+
+| approach | missed important states | recall | candidates |
+|---|---|---|---|
+| scene cuts + dedup (roughly what a conventional tool does) | **22 / 61** | 0.699 | 98 |
+| + stability selection | **16 / 61** | 0.790 | 96 |
+| + within-scene detection, fixed-offset frame | **1 / 61** | 0.985 | 137 |
+| **everything (approach B)** | **0 / 61** | 0.994 | **129** |
+
+Within-scene detection is what buys the recall (22 → 1). Stability selection
+removes the last miss *and* reduces the candidate count, because a frame chosen
+after the picture settles lands inside the state it belongs to rather than in
+the transition, so it both scores as a hit and deduplicates cleanly.
+
+---
+
 ## 4. Thresholds selected
 
 All in `config.yaml`, all overridable from the command line
@@ -327,9 +346,32 @@ detection constant.
 | `frame_selection.settle_min_s` / `max` | 0.25 / 2.5 | never the transition frame itself |
 | `dedup` | reuses `within_scene` | one definition of "changed", not two |
 
+## 5. Processing performance
+
+Single core, no GPU, no AI. Mean over the five-video corpus (902 s of 720p
+video, 22,507 source frames):
+
+| stage | mean | note |
+|---|---|---|
+| proxy build | 5.5 s | one ffmpeg pass, 480×270 @10 fps |
+| scene detection | 2.5 s | PySceneDetect over the proxy |
+| within-scene detection | 5.9 s | 5 Hz comparisons, ~900 samples |
+| frame selection + dedup | 15.5 s | one short full-resolution decode per event |
+| **total** | **29.4 s** | **≈ 6× realtime** |
+
+Proxy decode itself runs at ~1,700 frames/s, so decoding is not the bottleneck;
+frame selection is, and it scales with the **number of events** rather than with
+duration. That is why the fast-cut video is the outlier at 2.5× realtime against
+7× for everything else. Peak disk per run is 2–3 MB, of which the candidate
+images are 0.7–1.8 MB and the rest is discardable.
+
+Extrapolating to a 30-minute lecture: on the order of 4–5 minutes of processing
+and roughly 100–200 candidate frames — but that is an extrapolation from 3-minute
+videos, not a measurement.
+
 ---
 
-## 5. Timestamp accuracy
+## 6. Timestamp accuracy
 
 Every saved frame carries the **real** presentation timestamp of the frame that
 was saved, not the timestamp that was requested. The settle window is decoded
@@ -354,7 +396,7 @@ request, and that frame's true time is what gets recorded.
 
 ---
 
-## 6. Known failure cases and error handling
+## 7. Known failure cases and error handling
 
 Every failure maps to one typed error carrying a remedy, and no `yt_dlp` or
 `youtube_transcript_api` exception escapes the adapter boundary.
@@ -381,7 +423,7 @@ egress exercised this path for real.
 
 ---
 
-## 7. YouTube access risks
+## 8. YouTube access risks
 
 Ranked by how likely they are to break this in production.
 
@@ -418,7 +460,7 @@ extractor, a licensed API, user-supplied files — one directory changes.
 
 ---
 
-## 8. Implementation discoveries worth carrying forward
+## 9. Implementation discoveries worth carrying forward
 
 1. **Spatial aggregation before thresholding is the whole trick.** Every
    whole-frame metric — mean delta, histogram correlation, perceptual hash —

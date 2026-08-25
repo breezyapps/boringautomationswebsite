@@ -14,9 +14,19 @@ no database and no deployment. The question it exists to answer is:
 > frames, would it have essentially all the important information a human
 > watching the video would get?
 
-See [`docs/FINDINGS.md`](docs/FINDINGS.md) for the technical findings,
-[`docs/TEST_REPORT.md`](docs/TEST_REPORT.md) for per-video results, and
-[`docs/EVALUATION.md`](docs/EVALUATION.md) for the methodology and its limits.
+**Answer, on the test corpus: yes — zero of 61 important visual states missed,
+at 129 candidate frames from 22,507 source frames.** The conclusion, including
+what has *not* been demonstrated, is in
+[`docs/RECOMMENDATION.md`](docs/RECOMMENDATION.md).
+
+- [`docs/RECOMMENDATION.md`](docs/RECOMMENDATION.md) — the verdict and what to do next
+- [`docs/FINDINGS.md`](docs/FINDINGS.md) — technical findings, thresholds, failure modes, risks
+- [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md) — per-video results and the approach comparison
+- [`docs/EVALUATION.md`](docs/EVALUATION.md) — methodology, and what synthetic ground truth does not prove
+
+> **Note:** this environment blocks YouTube at the network egress policy, so the
+> visual pipeline is validated end to end while the retrieval half has never
+> been executed. That is the first thing to close — see the recommendation.
 
 ## Install
 
