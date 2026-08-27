@@ -1,0 +1,783 @@
+{
+  "video_id": "E_fast_cuts",
+  "description": "Fast-edited YouTube style",
+  "category": "fast_cuts",
+  "duration": 129.588,
+  "fps": 25,
+  "resolution": [
+    1280,
+    720
+  ],
+  "states": [
+    {
+      "state_id": "E_broll00",
+      "label": "B-roll shot 0",
+      "importance": "low",
+      "occurrences": [
+        [
+          0.0,
+          1.298
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll01",
+      "label": "B-roll shot 1",
+      "importance": "low",
+      "occurrences": [
+        [
+          1.298,
+          2.755
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_card00",
+      "label": "Text card: Rule 1 \u2014 Automate what you already do twice",
+      "importance": "high",
+      "occurrences": [
+        [
+          2.755,
+          5.268
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll03",
+      "label": "B-roll shot 3",
+      "importance": "low",
+      "occurrences": [
+        [
+          5.268,
+          6.574
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll04",
+      "label": "B-roll shot 4",
+      "importance": "low",
+      "occurrences": [
+        [
+          6.574,
+          8.165
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll05",
+      "label": "B-roll shot 5",
+      "importance": "low",
+      "occurrences": [
+        [
+          8.165,
+          9.498
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll06",
+      "label": "B-roll shot 6",
+      "importance": "low",
+      "occurrences": [
+        [
+          9.498,
+          12.032
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll07",
+      "label": "B-roll shot 7",
+      "importance": "low",
+      "occurrences": [
+        [
+          12.032,
+          14.3
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_card01",
+      "label": "Text card: Rule 2 \u2014 Every run writes an audit line",
+      "importance": "high",
+      "occurrences": [
+        [
+          14.3,
+          16.606
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll09",
+      "label": "B-roll shot 9",
+      "importance": "low",
+      "occurrences": [
+        [
+          16.606,
+          19.159
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll10",
+      "label": "B-roll shot 10",
+      "importance": "low",
+      "occurrences": [
+        [
+          19.159,
+          21.731
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll11",
+      "label": "B-roll shot 11",
+      "importance": "low",
+      "occurrences": [
+        [
+          21.731,
+          23.073
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll12",
+      "label": "B-roll shot 12",
+      "importance": "low",
+      "occurrences": [
+        [
+          23.073,
+          24.97
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll13",
+      "label": "B-roll shot 13",
+      "importance": "low",
+      "occurrences": [
+        [
+          24.97,
+          26.831
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_card02",
+      "label": "Text card: Rule 3 \u2014 Failures go to a human, not a log",
+      "importance": "high",
+      "occurrences": [
+        [
+          26.831,
+          29.64
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll15",
+      "label": "B-roll shot 15",
+      "importance": "low",
+      "occurrences": [
+        [
+          29.64,
+          32.164
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll16",
+      "label": "B-roll shot 16",
+      "importance": "low",
+      "occurrences": [
+        [
+          32.164,
+          34.169
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll17",
+      "label": "B-roll shot 17",
+      "importance": "low",
+      "occurrences": [
+        [
+          34.169,
+          35.4
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll18",
+      "label": "B-roll shot 18",
+      "importance": "low",
+      "occurrences": [
+        [
+          35.4,
+          37.383
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll19",
+      "label": "B-roll shot 19",
+      "importance": "low",
+      "occurrences": [
+        [
+          37.383,
+          39.77
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_card03",
+      "label": "Text card: Rule 4 \u2014 If it needs a runbook, it needs a test",
+      "importance": "high",
+      "occurrences": [
+        [
+          39.77,
+          42.528
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll21",
+      "label": "B-roll shot 21",
+      "importance": "low",
+      "occurrences": [
+        [
+          42.528,
+          44.231
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll22",
+      "label": "B-roll shot 22",
+      "importance": "low",
+      "occurrences": [
+        [
+          44.231,
+          45.915
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll23",
+      "label": "B-roll shot 23",
+      "importance": "low",
+      "occurrences": [
+        [
+          45.915,
+          47.752
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll24",
+      "label": "B-roll shot 24",
+      "importance": "low",
+      "occurrences": [
+        [
+          47.752,
+          49.696
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll25",
+      "label": "B-roll shot 25",
+      "importance": "low",
+      "occurrences": [
+        [
+          49.696,
+          52.036
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_card04",
+      "label": "Text card: Rule 5 \u2014 Delete automations nobody reads",
+      "importance": "high",
+      "occurrences": [
+        [
+          52.036,
+          55.206
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll27",
+      "label": "B-roll shot 27",
+      "importance": "low",
+      "occurrences": [
+        [
+          55.206,
+          57.28
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll28",
+      "label": "B-roll shot 28",
+      "importance": "low",
+      "occurrences": [
+        [
+          57.28,
+          59.504
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll29",
+      "label": "B-roll shot 29",
+      "importance": "low",
+      "occurrences": [
+        [
+          59.504,
+          61.912
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll30",
+      "label": "B-roll shot 30",
+      "importance": "low",
+      "occurrences": [
+        [
+          61.912,
+          63.668
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll31",
+      "label": "B-roll shot 31",
+      "importance": "low",
+      "occurrences": [
+        [
+          63.668,
+          65.676
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_card05",
+      "label": "Text card: Rule 6 \u2014 Boring beats clever, every time",
+      "importance": "high",
+      "occurrences": [
+        [
+          65.676,
+          68.197
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll33",
+      "label": "B-roll shot 33",
+      "importance": "low",
+      "occurrences": [
+        [
+          68.197,
+          70.531
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll34",
+      "label": "B-roll shot 34",
+      "importance": "low",
+      "occurrences": [
+        [
+          70.531,
+          72.734
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll35",
+      "label": "B-roll shot 35",
+      "importance": "low",
+      "occurrences": [
+        [
+          72.734,
+          74.268
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll36",
+      "label": "B-roll shot 36",
+      "importance": "low",
+      "occurrences": [
+        [
+          74.268,
+          76.586
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll37",
+      "label": "B-roll shot 37",
+      "importance": "low",
+      "occurrences": [
+        [
+          76.586,
+          78.128
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_card06",
+      "label": "Text card: 62% \u2014 of tasks were retried at least once",
+      "importance": "high",
+      "occurrences": [
+        [
+          78.128,
+          80.653
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll39",
+      "label": "B-roll shot 39",
+      "importance": "low",
+      "occurrences": [
+        [
+          80.653,
+          81.954
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll40",
+      "label": "B-roll shot 40",
+      "importance": "low",
+      "occurrences": [
+        [
+          81.954,
+          84.243
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll41",
+      "label": "B-roll shot 41",
+      "importance": "low",
+      "occurrences": [
+        [
+          84.243,
+          85.875
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll42",
+      "label": "B-roll shot 42",
+      "importance": "low",
+      "occurrences": [
+        [
+          85.875,
+          87.249
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll43",
+      "label": "B-roll shot 43",
+      "importance": "low",
+      "occurrences": [
+        [
+          87.249,
+          89.341
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_card07",
+      "label": "Text card: 11 min \u2014 median human handling time",
+      "importance": "high",
+      "occurrences": [
+        [
+          89.341,
+          91.973
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll45",
+      "label": "B-roll shot 45",
+      "importance": "low",
+      "occurrences": [
+        [
+          91.973,
+          93.607
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll46",
+      "label": "B-roll shot 46",
+      "importance": "low",
+      "occurrences": [
+        [
+          93.607,
+          95.954
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll47",
+      "label": "B-roll shot 47",
+      "importance": "low",
+      "occurrences": [
+        [
+          95.954,
+          97.657
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll48",
+      "label": "B-roll shot 48",
+      "importance": "low",
+      "occurrences": [
+        [
+          97.657,
+          99.876
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll49",
+      "label": "B-roll shot 49",
+      "importance": "low",
+      "occurrences": [
+        [
+          99.876,
+          102.015
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_card08",
+      "label": "Text card: 4.9k \u2014 runs per week after 90 days",
+      "importance": "high",
+      "occurrences": [
+        [
+          102.015,
+          104.684
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll51",
+      "label": "B-roll shot 51",
+      "importance": "low",
+      "occurrences": [
+        [
+          104.684,
+          107.008
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll52",
+      "label": "B-roll shot 52",
+      "importance": "low",
+      "occurrences": [
+        [
+          107.008,
+          108.907
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll53",
+      "label": "B-roll shot 53",
+      "importance": "low",
+      "occurrences": [
+        [
+          108.907,
+          111.395
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll54",
+      "label": "B-roll shot 54",
+      "importance": "low",
+      "occurrences": [
+        [
+          111.395,
+          113.175
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll55",
+      "label": "B-roll shot 55",
+      "importance": "low",
+      "occurrences": [
+        [
+          113.175,
+          114.728
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_card09",
+      "label": "Text card: 1 in 40 \u2014 runs still needs a person",
+      "importance": "high",
+      "occurrences": [
+        [
+          114.728,
+          116.805
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll57",
+      "label": "B-roll shot 57",
+      "importance": "low",
+      "occurrences": [
+        [
+          116.805,
+          118.823
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll58",
+      "label": "B-roll shot 58",
+      "importance": "low",
+      "occurrences": [
+        [
+          118.823,
+          121.007
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll59",
+      "label": "B-roll shot 59",
+      "importance": "low",
+      "occurrences": [
+        [
+          121.007,
+          122.521
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll60",
+      "label": "B-roll shot 60",
+      "importance": "low",
+      "occurrences": [
+        [
+          122.521,
+          123.801
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll61",
+      "label": "B-roll shot 61",
+      "importance": "low",
+      "occurrences": [
+        [
+          123.801,
+          125.827
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll62",
+      "label": "B-roll shot 62",
+      "importance": "low",
+      "occurrences": [
+        [
+          125.827,
+          128.321
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "E_broll63",
+      "label": "B-roll shot 63",
+      "importance": "low",
+      "occurrences": [
+        [
+          128.321,
+          129.588
+        ]
+      ],
+      "note": ""
+    }
+  ],
+  "source_file": "corpus/E_fast_cuts.mp4",
+  "size_bytes": 1113036
+}

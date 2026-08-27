@@ -1,1 +1,12 @@
 .DS_Store
+
+# Python spike
+.venv/
+__pycache__/
+*.pyc
+
+# Regenerable spike artefacts (see spikes/youtube-visual-spike/README.md)
+spikes/youtube-visual-spike/corpus/*.mp4
+spikes/youtube-visual-spike/runs/
+spikes/youtube-visual-spike/output/
+spikes/youtube-visual-spike/**/work/

@@ -1,0 +1,219 @@
+{
+  "video_id": "D_progressive_diagram",
+  "description": "Incrementally built diagram + whiteboard",
+  "category": "progressive_diagram",
+  "duration": 195.0,
+  "fps": 25,
+  "resolution": [
+    1280,
+    720
+  ],
+  "states": [
+    {
+      "state_id": "D_diagram1",
+      "label": "Diagram step 1 of 9",
+      "importance": "high",
+      "occurrences": [
+        [
+          0.0,
+          14.0
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "D_diagram2",
+      "label": "Diagram step 2 of 9",
+      "importance": "high",
+      "occurrences": [
+        [
+          14.0,
+          28.0
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "D_diagram3",
+      "label": "Diagram step 3 of 9",
+      "importance": "high",
+      "occurrences": [
+        [
+          28.0,
+          42.0
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "D_diagram4",
+      "label": "Diagram step 4 of 9",
+      "importance": "high",
+      "occurrences": [
+        [
+          42.0,
+          56.0
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "D_diagram5",
+      "label": "Diagram step 5 of 9",
+      "importance": "high",
+      "occurrences": [
+        [
+          56.0,
+          70.0
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "D_diagram6",
+      "label": "Diagram step 6 of 9",
+      "importance": "high",
+      "occurrences": [
+        [
+          70.0,
+          84.0
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "D_diagram7",
+      "label": "Diagram step 7 of 9",
+      "importance": "high",
+      "occurrences": [
+        [
+          84.0,
+          98.0
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "D_diagram8",
+      "label": "Diagram step 8 of 9",
+      "importance": "high",
+      "occurrences": [
+        [
+          98.0,
+          112.0
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "D_diagram9",
+      "label": "Diagram step 9 of 9",
+      "importance": "high",
+      "occurrences": [
+        [
+          112.0,
+          126.0
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "D_wb1_1",
+      "label": "Whiteboard set 1, line 1 of 3",
+      "importance": "high",
+      "occurrences": [
+        [
+          126.0,
+          135.0
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "D_wb1_2",
+      "label": "Whiteboard set 1, line 2 of 3",
+      "importance": "high",
+      "occurrences": [
+        [
+          135.0,
+          144.0
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "D_wb1_3",
+      "label": "Whiteboard set 1, line 3 of 3",
+      "importance": "high",
+      "occurrences": [
+        [
+          144.0,
+          153.0
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "D_wb1_highlight",
+      "label": "Whiteboard set 1 with third line emphasised",
+      "importance": "high",
+      "occurrences": [
+        [
+          153.0,
+          163.0
+        ]
+      ],
+      "note": "last state before the board is wiped; the information is gone afterwards"
+    },
+    {
+      "state_id": "D_wb_erased",
+      "label": "Whiteboard wiped clean",
+      "importance": "low",
+      "occurrences": [
+        [
+          163.0,
+          168.0
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "D_wb2_1",
+      "label": "Whiteboard set 2, line 1 of 3",
+      "importance": "high",
+      "occurrences": [
+        [
+          168.0,
+          177.0
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "D_wb2_2",
+      "label": "Whiteboard set 2, line 2 of 3",
+      "importance": "high",
+      "occurrences": [
+        [
+          177.0,
+          186.0
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "D_wb2_3",
+      "label": "Whiteboard set 2, line 3 of 3",
+      "importance": "high",
+      "occurrences": [
+        [
+          186.0,
+          195.0
+        ]
+      ],
+      "note": ""
+    }
+  ],
+  "source_file": "corpus/D_progressive_diagram.mp4",
+  "size_bytes": 2013156
+}

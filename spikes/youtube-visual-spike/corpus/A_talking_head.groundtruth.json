@@ -1,0 +1,115 @@
+{
+  "video_id": "A_talking_head",
+  "description": "Talking head with B-roll inserts",
+  "category": "talking_head",
+  "duration": 210.0,
+  "fps": 25,
+  "resolution": [
+    1280,
+    720
+  ],
+  "states": [
+    {
+      "state_id": "A_title",
+      "label": "Opening title card",
+      "importance": "high",
+      "occurrences": [
+        [
+          0.0,
+          6.0
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "A_end",
+      "label": "Closing takeaways card",
+      "importance": "high",
+      "occurrences": [
+        [
+          196.0,
+          210.0
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "A_chart",
+      "label": "Incident volume bar chart",
+      "importance": "high",
+      "occurrences": [
+        [
+          46.0,
+          58.0
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "A_quote",
+      "label": "Pull quote card",
+      "importance": "high",
+      "occurrences": [
+        [
+          88.0,
+          98.0
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "A_dashboard",
+      "label": "Observability dashboard",
+      "importance": "high",
+      "occurrences": [
+        [
+          128.0,
+          142.0
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "A_diagram",
+      "label": "Architecture diagram",
+      "importance": "high",
+      "occurrences": [
+        [
+          172.0,
+          186.0
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "A_speaker",
+      "label": "Presenter to camera",
+      "importance": "low",
+      "occurrences": [
+        [
+          6.0,
+          46.0
+        ],
+        [
+          58.0,
+          88.0
+        ],
+        [
+          98.0,
+          128.0
+        ],
+        [
+          142.0,
+          172.0
+        ],
+        [
+          186.0,
+          196.0
+        ]
+      ],
+      "note": "recurs 5x; one candidate covering any occurrence is sufficient"
+    }
+  ],
+  "source_file": "corpus/A_talking_head.mp4",
+  "size_bytes": 2145164
+}

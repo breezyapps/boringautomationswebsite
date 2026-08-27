@@ -1,0 +1,20 @@
+{
+  "video_id": "B_slide_deck",
+  "title": "B_slide_deck",
+  "uploader": "",
+  "webpage_url": "",
+  "duration": 183.0,
+  "available": false,
+  "language": null,
+  "language_code": null,
+  "caption_type": null,
+  "retrieved_via": null,
+  "segment_count": 0,
+  "segments": [],
+  "failure": {
+    "error": "TranscriptUnavailable",
+    "message": "Local file source: no captions to retrieve.",
+    "remedy": "Expected. The visual pipeline is unaffected.",
+    "cause": ""
+  }
+}

@@ -1,0 +1,21 @@
+# Pinned to what this spike was actually validated against (2026-08-25).
+#
+# yt-dlp is the exception: pin it, but expect to bump it often. YouTube-side
+# changes break specific player clients on a timescale of days, and the yt-dlp
+# project ships fixes on the nightly channel long before the monthly stable
+# release. If retrieval starts failing, updating yt-dlp is the first thing to
+# try, not the last:
+#     pip install -U --pre "yt-dlp[default]"
+yt-dlp==2026.8.19
+youtube-transcript-api==1.2.4
+
+scenedetect==0.7.1
+opencv-python-headless==5.0.0.93
+numpy==2.4.6
+Pillow==12.3.0
+ImageHash==4.3.2          # only used to verify our phash in the tests
+scikit-image==0.26.0
+PyYAML==6.0.1
+
+# System requirement, not installable from pip:
+#   ffmpeg + ffprobe (validated against ffmpeg 6.1.1)

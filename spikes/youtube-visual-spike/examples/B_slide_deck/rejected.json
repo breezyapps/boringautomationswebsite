@@ -1,0 +1,98 @@
+{
+  "rejected": [
+    {
+      "timestamp": 60.2,
+      "reason": "continuous_motion_never_settled",
+      "metrics": {
+        "changed_area": 0.1458,
+        "hot_tiles": 17,
+        "total_tiles": 144,
+        "hot_tile_fraction": 0.11806,
+        "max_tile_delta": 68.14778,
+        "mean_delta": 8.64566,
+        "component_area": 0.14984,
+        "component_extent": 0.61043,
+        "phash_distance": 0.125,
+        "edge_delta": 0.01354,
+        "kind": "local"
+      },
+      "origin": "within_scene"
+    },
+    {
+      "timestamp": 105.2,
+      "reason": "continuous_motion_never_settled",
+      "metrics": {
+        "changed_area": 0.06732,
+        "hot_tiles": 0,
+        "total_tiles": 144,
+        "hot_tile_fraction": 0.0,
+        "max_tile_delta": 16.70667,
+        "mean_delta": 4.39503,
+        "component_area": 0.06718,
+        "component_extent": 0.20675,
+        "phash_distance": 0.1875,
+        "edge_delta": 0.01578,
+        "kind": "local"
+      },
+      "origin": "within_scene"
+    },
+    {
+      "timestamp": 156.2,
+      "reason": "continuous_motion_never_settled",
+      "metrics": {
+        "changed_area": 0.48513,
+        "hot_tiles": 84,
+        "total_tiles": 144,
+        "hot_tile_fraction": 0.58333,
+        "max_tile_delta": 107.97111,
+        "mean_delta": 48.23976,
+        "component_area": 0.48955,
+        "component_extent": 0.99994,
+        "phash_distance": 0.21875,
+        "edge_delta": 0.02056,
+        "kind": "cut"
+      },
+      "origin": "within_scene"
+    },
+    {
+      "timestamp": 74.5,
+      "reason": "near_duplicate",
+      "origin": "pre_erasure",
+      "metrics": {
+        "duplicate_of": "frame_0007",
+        "phash_distance": 0.0,
+        "changed_area": 0.0
+      }
+    },
+    {
+      "timestamp": 93.4,
+      "reason": "near_duplicate",
+      "origin": "scene_cut",
+      "metrics": {
+        "duplicate_of": "frame_0009",
+        "phash_distance": 0.0312,
+        "changed_area": 0.0
+      }
+    },
+    {
+      "timestamp": 158.4,
+      "reason": "near_duplicate",
+      "origin": "scene_cut",
+      "metrics": {
+        "duplicate_of": "frame_0014",
+        "phash_distance": 0.0312,
+        "changed_area": 0.0
+      }
+    },
+    {
+      "timestamp": 170.3,
+      "reason": "near_duplicate",
+      "origin": "pre_erasure",
+      "metrics": {
+        "duplicate_of": "frame_0014",
+        "phash_distance": 0.0312,
+        "changed_area": 0.0
+      }
+    }
+  ]
+}

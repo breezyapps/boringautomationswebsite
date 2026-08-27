@@ -1,0 +1,762 @@
+{
+  "run": {
+    "video_id": "B_slide_deck",
+    "duration_s": 183.0,
+    "source_fps": 25.0,
+    "source_frame_count": 4575,
+    "proxy": {
+      "width": 480,
+      "height": 270,
+      "fps": 10,
+      "frames": 1830,
+      "build_seconds": 6.05
+    },
+    "scene_cuts": 10,
+    "within_scene_events": 18,
+    "samples_examined": 915,
+    "candidates_before_dedup": 19,
+    "candidates_kept": 15,
+    "duplicates_dropped": 4,
+    "rejected_total": 7,
+    "reduction_ratio": 305.0,
+    "seconds_per_candidate": 12.2,
+    "timings": {
+      "proxy_build": 6.05,
+      "scene_detection": 2.76,
+      "within_scene_detection": 6.05,
+      "frame_selection_and_dedup": 8.1,
+      "total_visual": 22.97
+    },
+    "frames_bytes": 989336,
+    "config": {
+      "video": {
+        "height_ladder": [
+          720,
+          480,
+          360
+        ],
+        "player_clients": [
+          "tv",
+          "mweb"
+        ],
+        "retries": 3,
+        "rate_limit_bytes_per_s": 4000000,
+        "sleep_requests_s": 1
+      },
+      "transcript": {
+        "preferred_languages": [
+          "en",
+          "en-US",
+          "en-GB"
+        ],
+        "allow_translation": true,
+        "enable_ytdlp_fallback": true
+      },
+      "proxy": {
+        "width": 480,
+        "fps": 10,
+        "crf": 18
+      },
+      "scene_detection": {
+        "enabled": true,
+        "detector": "adaptive",
+        "adaptive_threshold": 3.0,
+        "weights": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "luma_only": false,
+        "min_content_val": 5.0,
+        "window_width": 2,
+        "content_threshold": 27.0,
+        "hash_threshold": 0.395,
+        "histogram_threshold": 0.05,
+        "min_scene_len_s": 0.8
+      },
+      "within_scene": {
+        "enabled": true,
+        "compare_stride": 2,
+        "blur_kernel": 5,
+        "pixel_delta_tolerance": 18,
+        "morph_open_kernel": 3,
+        "tile_grid": [
+          16,
+          9
+        ],
+        "tile_hot_delta": 22,
+        "global_drift_tile_fraction": 0.4,
+        "min_component_area_fraction": 0.0025,
+        "min_component_extent": 0.2,
+        "component_merge_kernel": [
+          9,
+          3
+        ],
+        "persistence_samples": 2,
+        "phash_distance_threshold": 0.125,
+        "edge_density_delta": 0.01,
+        "min_evidence_area": 0.0008
+      },
+      "drift": {
+        "enabled": true,
+        "changed_area_fraction": 0.02,
+        "phash_distance": 0.09,
+        "hold_s": 1.5
+      },
+      "erasure": {
+        "enabled": true,
+        "ink_drop_fraction": 0.35,
+        "min_ink_coverage": 0.005
+      },
+      "safety_sampling": {
+        "enabled": true,
+        "max_gap_s": 45
+      },
+      "frame_selection": {
+        "stability_enabled": true,
+        "settle_min_s": 0.25,
+        "settle_max_s": 2.5,
+        "window_fps": 10,
+        "stability_pixel_fraction": 0.006,
+        "min_stable_run_s": 0.4,
+        "morph_open_kernel": 3,
+        "fade_contrast_ratio": 0.6
+      },
+      "dedup": {
+        "enabled": true,
+        "compare_last_n": 6
+      },
+      "output": {
+        "frame_format": "jpg",
+        "jpeg_quality": 92,
+        "max_frame_height": 1080,
+        "thumb_width": 380,
+        "filmstrip_interval_s": 5,
+        "filmstrip_thumb_width": 96,
+        "coverage_phash_threshold": 0.16
+      }
+    },
+    "coverage": {
+      "filmstrip_cells": 37,
+      "cells_covered": 37,
+      "coverage_fraction": 1.0,
+      "uncovered_timestamps": [],
+      "phash_threshold": 0.16
+    },
+    "filmstrip_interval_s": 5,
+    "transcript_available": false,
+    "total_seconds": 26.56
+  },
+  "frames": [
+    {
+      "id": "frame_0001",
+      "timestamp": 0.5,
+      "detected_at": 0.0,
+      "file": "frames/frame_0001.jpg",
+      "reason": [
+        "safety_sample"
+      ],
+      "origin": "safety",
+      "metrics": {},
+      "selection": {
+        "strategy": "stable_run",
+        "settle_offset_s": 0.5,
+        "stable_run_s": 0.4,
+        "sharpness": 62.04,
+        "fade_skipped": false,
+        "mean_luma": 239.6,
+        "window_frames": 25
+      },
+      "direction": "after",
+      "dedup": {
+        "nearest_phash_distance": 1.0,
+        "nearest_kept": ""
+      },
+      "width": 1280,
+      "height": 720,
+      "bytes": 45992
+    },
+    {
+      "id": "frame_0002",
+      "timestamp": 11.4,
+      "detected_at": 11.0,
+      "file": "frames/frame_0002.jpg",
+      "reason": [
+        "localised_change",
+        "perceptual_change",
+        "adaptive_scene_change"
+      ],
+      "origin": "scene_cut",
+      "metrics": {
+        "changed_area": 0.06829,
+        "hot_tiles": 16,
+        "total_tiles": 144,
+        "hot_tile_fraction": 0.11111,
+        "max_tile_delta": 36.00889,
+        "mean_delta": 5.40294,
+        "component_area": 0.03883,
+        "component_extent": 0.75571,
+        "phash_distance": 0.3125,
+        "edge_delta": 0.00354,
+        "kind": "local"
+      },
+      "selection": {
+        "strategy": "stable_run",
+        "settle_offset_s": 0.4,
+        "stable_run_s": 0.4,
+        "sharpness": 52.28,
+        "fade_skipped": false,
+        "mean_luma": 239.13,
+        "window_frames": 27
+      },
+      "direction": "after",
+      "dedup": {
+        "nearest_phash_distance": 0.3125,
+        "nearest_kept": "frame_0001"
+      },
+      "width": 1280,
+      "height": 720,
+      "bytes": 58790
+    },
+    {
+      "id": "frame_0003",
+      "timestamp": 24.5,
+      "detected_at": 24.0,
+      "file": "frames/frame_0003.jpg",
+      "reason": [
+        "localised_change",
+        "perceptual_change",
+        "adaptive_scene_change"
+      ],
+      "origin": "scene_cut",
+      "metrics": {
+        "changed_area": 0.073,
+        "hot_tiles": 16,
+        "total_tiles": 144,
+        "hot_tile_fraction": 0.11111,
+        "max_tile_delta": 44.87667,
+        "mean_delta": 5.66188,
+        "component_area": 0.04439,
+        "component_extent": 0.83016,
+        "phash_distance": 0.3125,
+        "edge_delta": 0.00202,
+        "kind": "local"
+      },
+      "selection": {
+        "strategy": "stable_run",
+        "settle_offset_s": 0.5,
+        "stable_run_s": 0.4,
+        "sharpness": 64.74,
+        "fade_skipped": false,
+        "mean_luma": 239.14,
+        "window_frames": 27
+      },
+      "direction": "after",
+      "dedup": {
+        "nearest_phash_distance": 0.1562,
+        "nearest_kept": "frame_0001"
+      },
+      "width": 1280,
+      "height": 720,
+      "bytes": 52701
+    },
+    {
+      "id": "frame_0004",
+      "timestamp": 33.6,
+      "detected_at": 33.0,
+      "file": "frames/frame_0004.jpg",
+      "reason": [
+        "localised_change",
+        "perceptual_change"
+      ],
+      "origin": "within_scene",
+      "metrics": {
+        "changed_area": 0.009,
+        "hot_tiles": 0,
+        "total_tiles": 144,
+        "hot_tile_fraction": 0.0,
+        "max_tile_delta": 16.01667,
+        "mean_delta": 0.61532,
+        "component_area": 0.014,
+        "component_extent": 0.8776,
+        "phash_distance": 0.15625,
+        "edge_delta": 0.00401,
+        "kind": "local"
+      },
+      "selection": {
+        "strategy": "stable_run",
+        "settle_offset_s": 0.6,
+        "stable_run_s": 0.4,
+        "sharpness": 71.71,
+        "fade_skipped": false,
+        "mean_luma": 238.59,
+        "window_frames": 27
+      },
+      "direction": "after",
+      "dedup": {
+        "nearest_phash_distance": 0.1562,
+        "nearest_kept": "frame_0003"
+      },
+      "width": 1280,
+      "height": 720,
+      "bytes": 59422
+    },
+    {
+      "id": "frame_0005",
+      "timestamp": 42.4,
+      "detected_at": 42.0,
+      "file": "frames/frame_0005.jpg",
+      "reason": [
+        "localised_change",
+        "adaptive_scene_change"
+      ],
+      "origin": "scene_cut",
+      "metrics": {
+        "changed_area": 0.01115,
+        "hot_tiles": 0,
+        "total_tiles": 144,
+        "hot_tile_fraction": 0.0,
+        "max_tile_delta": 21.28556,
+        "mean_delta": 1.19231,
+        "component_area": 0.01775,
+        "component_extent": 0.77319,
+        "phash_distance": 0.09375,
+        "edge_delta": 0.00489,
+        "kind": "local"
+      },
+      "selection": {
+        "strategy": "stable_run",
+        "settle_offset_s": 0.4,
+        "stable_run_s": 0.4,
+        "sharpness": 81.64,
+        "fade_skipped": false,
+        "mean_luma": 237.79,
+        "window_frames": 27
+      },
+      "direction": "after",
+      "dedup": {
+        "nearest_phash_distance": 0.0938,
+        "nearest_kept": "frame_0004"
+      },
+      "width": 1280,
+      "height": 720,
+      "bytes": 67076
+    },
+    {
+      "id": "frame_0006",
+      "timestamp": 51.2,
+      "detected_at": 51.0,
+      "file": "frames/frame_0006.jpg",
+      "reason": [
+        "localised_change"
+      ],
+      "origin": "within_scene",
+      "metrics": {
+        "changed_area": 0.01198,
+        "hot_tiles": 0,
+        "total_tiles": 144,
+        "hot_tile_fraction": 0.0,
+        "max_tile_delta": 20.49222,
+        "mean_delta": 0.82021,
+        "component_area": 0.01826,
+        "component_extent": 0.89693,
+        "phash_distance": 0.09375,
+        "edge_delta": 0.00525,
+        "kind": "local"
+      },
+      "selection": {
+        "strategy": "stable_run",
+        "settle_offset_s": 0.2,
+        "stable_run_s": 0.4,
+        "sharpness": 91.32,
+        "fade_skipped": false,
+        "mean_luma": 237.01,
+        "window_frames": 27
+      },
+      "direction": "after",
+      "dedup": {
+        "nearest_phash_distance": 0.0938,
+        "nearest_kept": "frame_0005"
+      },
+      "width": 1280,
+      "height": 720,
+      "bytes": 75447
+    },
+    {
+      "id": "frame_0007",
+      "timestamp": 61.1,
+      "detected_at": 60.8,
+      "file": "frames/frame_0007.jpg",
+      "reason": [
+        "localised_change"
+      ],
+      "origin": "within_scene",
+      "metrics": {
+        "changed_area": 0.08652,
+        "hot_tiles": 3,
+        "total_tiles": 144,
+        "hot_tile_fraction": 0.02083,
+        "max_tile_delta": 26.21889,
+        "mean_delta": 3.59904,
+        "component_area": 0.04249,
+        "component_extent": 0.79893,
+        "phash_distance": 0.0,
+        "edge_delta": 0.00013,
+        "kind": "local"
+      },
+      "selection": {
+        "strategy": "stable_run",
+        "settle_offset_s": 0.3,
+        "stable_run_s": 0.4,
+        "sharpness": 71.26,
+        "fade_skipped": false,
+        "mean_luma": 226.87,
+        "window_frames": 27
+      },
+      "direction": "after",
+      "dedup": {
+        "nearest_phash_distance": 0.3125,
+        "nearest_kept": "frame_0006"
+      },
+      "width": 1280,
+      "height": 720,
+      "bytes": 55118
+    },
+    {
+      "id": "frame_0008",
+      "timestamp": 75.3,
+      "detected_at": 75.0,
+      "file": "frames/frame_0008.jpg",
+      "reason": [
+        "localised_change",
+        "perceptual_change",
+        "adaptive_scene_change"
+      ],
+      "origin": "scene_cut",
+      "metrics": {
+        "changed_area": 0.15435,
+        "hot_tiles": 35,
+        "total_tiles": 144,
+        "hot_tile_fraction": 0.24306,
+        "max_tile_delta": 135.83222,
+        "mean_delta": 15.79366,
+        "component_area": 0.18037,
+        "component_extent": 0.42203,
+        "phash_distance": 0.4375,
+        "edge_delta": 0.00347,
+        "kind": "local"
+      },
+      "selection": {
+        "strategy": "stable_run",
+        "settle_offset_s": 0.3,
+        "stable_run_s": 0.4,
+        "sharpness": 79.2,
+        "fade_skipped": false,
+        "mean_luma": 238.42,
+        "window_frames": 27
+      },
+      "direction": "after",
+      "dedup": {
+        "nearest_phash_distance": 0.1875,
+        "nearest_kept": "frame_0003"
+      },
+      "width": 1280,
+      "height": 720,
+      "bytes": 63611
+    },
+    {
+      "id": "frame_0009",
+      "timestamp": 89.6,
+      "detected_at": 89.0,
+      "file": "frames/frame_0009.jpg",
+      "reason": [
+        "localised_change",
+        "perceptual_change",
+        "edge_density_change",
+        "adaptive_scene_change"
+      ],
+      "origin": "scene_cut",
+      "metrics": {
+        "changed_area": 0.11962,
+        "hot_tiles": 9,
+        "total_tiles": 144,
+        "hot_tile_fraction": 0.0625,
+        "max_tile_delta": 31.69556,
+        "mean_delta": 8.37914,
+        "component_area": 0.13671,
+        "component_extent": 0.31718,
+        "phash_distance": 0.34375,
+        "edge_delta": 0.01103,
+        "kind": "local"
+      },
+      "selection": {
+        "strategy": "stable_run",
+        "settle_offset_s": 0.6,
+        "stable_run_s": 0.4,
+        "sharpness": 78.68,
+        "fade_skipped": false,
+        "mean_luma": 238.86,
+        "window_frames": 27
+      },
+      "direction": "after",
+      "dedup": {
+        "nearest_phash_distance": 0.3438,
+        "nearest_kept": "frame_0008"
+      },
+      "width": 1280,
+      "height": 720,
+      "bytes": 72749
+    },
+    {
+      "id": "frame_0010",
+      "timestamp": 106.3,
+      "detected_at": 105.8,
+      "file": "frames/frame_0010.jpg",
+      "reason": [
+        "localised_change"
+      ],
+      "origin": "within_scene",
+      "metrics": {
+        "changed_area": 0.01012,
+        "hot_tiles": 0,
+        "total_tiles": 144,
+        "hot_tile_fraction": 0.0,
+        "max_tile_delta": 7.14889,
+        "mean_delta": 2.04712,
+        "component_area": 0.01311,
+        "component_extent": 0.67987,
+        "phash_distance": 0.03125,
+        "edge_delta": 0.00015,
+        "kind": "local"
+      },
+      "selection": {
+        "strategy": "stable_run",
+        "settle_offset_s": 0.5,
+        "stable_run_s": 0.4,
+        "sharpness": 101.28,
+        "fade_skipped": false,
+        "mean_luma": 235.95,
+        "window_frames": 27
+      },
+      "direction": "after",
+      "dedup": {
+        "nearest_phash_distance": 0.2812,
+        "nearest_kept": "frame_0004"
+      },
+      "width": 1280,
+      "height": 720,
+      "bytes": 65960
+    },
+    {
+      "id": "frame_0011",
+      "timestamp": 122.4,
+      "detected_at": 122.0,
+      "file": "frames/frame_0011.jpg",
+      "reason": [
+        "localised_change",
+        "perceptual_change",
+        "edge_density_change",
+        "adaptive_scene_change"
+      ],
+      "origin": "scene_cut",
+      "metrics": {
+        "changed_area": 0.09598,
+        "hot_tiles": 12,
+        "total_tiles": 144,
+        "hot_tile_fraction": 0.08333,
+        "max_tile_delta": 34.94333,
+        "mean_delta": 7.70131,
+        "component_area": 0.10691,
+        "component_extent": 0.287,
+        "phash_distance": 0.40625,
+        "edge_delta": 0.01258,
+        "kind": "local"
+      },
+      "selection": {
+        "strategy": "stable_run",
+        "settle_offset_s": 0.4,
+        "stable_run_s": 0.4,
+        "sharpness": 56.51,
+        "fade_skipped": false,
+        "mean_luma": 238.66,
+        "window_frames": 27
+      },
+      "direction": "after",
+      "dedup": {
+        "nearest_phash_distance": 0.2188,
+        "nearest_kept": "frame_0009"
+      },
+      "width": 1280,
+      "height": 720,
+      "bytes": 71203
+    },
+    {
+      "id": "frame_0012",
+      "timestamp": 140.3,
+      "detected_at": 140.0,
+      "file": "frames/frame_0012.jpg",
+      "reason": [
+        "whole_frame_change",
+        "perceptual_change",
+        "edge_density_change",
+        "adaptive_scene_change"
+      ],
+      "origin": "scene_cut",
+      "metrics": {
+        "changed_area": 0.49775,
+        "hot_tiles": 87,
+        "total_tiles": 144,
+        "hot_tile_fraction": 0.60417,
+        "max_tile_delta": 214.82111,
+        "mean_delta": 96.68501,
+        "component_area": 0.49721,
+        "component_extent": 0.99984,
+        "phash_distance": 0.375,
+        "edge_delta": 0.02536,
+        "kind": "cut"
+      },
+      "selection": {
+        "strategy": "stable_run",
+        "settle_offset_s": 0.3,
+        "stable_run_s": 0.4,
+        "sharpness": 110.88,
+        "fade_skipped": true,
+        "mean_luma": 143.26,
+        "window_frames": 27
+      },
+      "direction": "after",
+      "dedup": {
+        "nearest_phash_distance": 0.3125,
+        "nearest_kept": "frame_0007"
+      },
+      "width": 1280,
+      "height": 720,
+      "bytes": 88870
+    },
+    {
+      "id": "frame_0013",
+      "timestamp": 156.4,
+      "detected_at": 156.4,
+      "file": "frames/frame_0013.jpg",
+      "reason": [
+        "pre_erasure"
+      ],
+      "origin": "pre_erasure",
+      "metrics": {
+        "changed_area": 0.4755,
+        "hot_tiles": 70,
+        "total_tiles": 144,
+        "hot_tile_fraction": 0.48611,
+        "max_tile_delta": 54.11778,
+        "mean_delta": 24.33654,
+        "component_area": 0.48838,
+        "component_extent": 0.99991,
+        "phash_distance": 0.125,
+        "edge_delta": 0.01619,
+        "kind": "cut"
+      },
+      "selection": {
+        "strategy": "pre_change_last_stable",
+        "settle_offset_s": 0.0,
+        "stable_run_s": 0.1,
+        "sharpness": 54.19,
+        "fade_skipped": false,
+        "mean_luma": 194.85,
+        "window_frames": 26
+      },
+      "direction": "before",
+      "dedup": {
+        "nearest_phash_distance": 0.1562,
+        "nearest_kept": "frame_0012"
+      },
+      "width": 1280,
+      "height": 720,
+      "bytes": 96178
+    },
+    {
+      "id": "frame_0014",
+      "timestamp": 157.0,
+      "detected_at": 156.8,
+      "file": "frames/frame_0014.jpg",
+      "reason": [
+        "whole_frame_change",
+        "perceptual_change"
+      ],
+      "origin": "within_scene",
+      "metrics": {
+        "changed_area": 0.46184,
+        "hot_tiles": 66,
+        "total_tiles": 144,
+        "hot_tile_fraction": 0.45833,
+        "max_tile_delta": 43.59667,
+        "mean_delta": 19.23772,
+        "component_area": 0.48329,
+        "component_extent": 0.98948,
+        "phash_distance": 0.25,
+        "edge_delta": 0.0007,
+        "kind": "cut"
+      },
+      "selection": {
+        "strategy": "stable_run",
+        "settle_offset_s": 0.2,
+        "stable_run_s": 0.4,
+        "sharpness": 78.75,
+        "fade_skipped": false,
+        "mean_luma": 237.59,
+        "window_frames": 27
+      },
+      "direction": "after",
+      "dedup": {
+        "nearest_phash_distance": 0.3125,
+        "nearest_kept": "frame_0011"
+      },
+      "width": 1280,
+      "height": 720,
+      "bytes": 70130
+    },
+    {
+      "id": "frame_0015",
+      "timestamp": 171.2,
+      "detected_at": 171.0,
+      "file": "frames/frame_0015.jpg",
+      "reason": [
+        "localised_change",
+        "perceptual_change",
+        "edge_density_change",
+        "adaptive_scene_change"
+      ],
+      "origin": "scene_cut",
+      "metrics": {
+        "changed_area": 0.0692,
+        "hot_tiles": 13,
+        "total_tiles": 144,
+        "hot_tile_fraction": 0.09028,
+        "max_tile_delta": 37.10778,
+        "mean_delta": 5.3786,
+        "component_area": 0.03103,
+        "component_extent": 0.68268,
+        "phash_distance": 0.4375,
+        "edge_delta": 0.01716,
+        "kind": "local"
+      },
+      "selection": {
+        "strategy": "stable_run",
+        "settle_offset_s": 0.2,
+        "stable_run_s": 0.4,
+        "sharpness": 39.19,
+        "fade_skipped": false,
+        "mean_luma": 240.44,
+        "window_frames": 27
+      },
+      "direction": "after",
+      "dedup": {
+        "nearest_phash_distance": 0.375,
+        "nearest_kept": "frame_0009"
+      },
+      "width": 1280,
+      "height": 720,
+      "bytes": 46089
+    }
+  ]
+}

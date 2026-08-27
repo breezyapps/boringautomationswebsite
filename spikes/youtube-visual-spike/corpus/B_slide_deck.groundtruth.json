@@ -1,0 +1,183 @@
+{
+  "video_id": "B_slide_deck",
+  "description": "Conference-style slide deck",
+  "category": "slide_deck",
+  "duration": 183,
+  "fps": 25,
+  "resolution": [
+    1280,
+    720
+  ],
+  "states": [
+    {
+      "state_id": "B01",
+      "label": "Title slide",
+      "importance": "high",
+      "occurrences": [
+        [
+          0.0,
+          11.0
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "B02",
+      "label": "Agenda slide",
+      "importance": "high",
+      "occurrences": [
+        [
+          11.0,
+          24.0
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "B03_build1",
+      "label": "Failure patterns, 1 of 4 bullets revealed",
+      "importance": "high",
+      "occurrences": [
+        [
+          24.0,
+          33.0
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "B03_build2",
+      "label": "Failure patterns, 2 of 4 bullets revealed",
+      "importance": "high",
+      "occurrences": [
+        [
+          33.0,
+          42.0
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "B03_build3",
+      "label": "Failure patterns, 3 of 4 bullets revealed",
+      "importance": "high",
+      "occurrences": [
+        [
+          42.0,
+          51.0
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "B03_build4",
+      "label": "Failure patterns, 4 of 4 bullets revealed",
+      "importance": "high",
+      "occurrences": [
+        [
+          51.0,
+          60.0
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "B04",
+      "label": "Failure share bar chart",
+      "importance": "high",
+      "occurrences": [
+        [
+          60.8,
+          75.0
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "B05",
+      "label": "Cost-over-time line chart",
+      "importance": "high",
+      "occurrences": [
+        [
+          75.0,
+          89.0
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "B06",
+      "label": "Four metrics cards",
+      "importance": "high",
+      "occurrences": [
+        [
+          89.0,
+          105.0
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "B07",
+      "label": "Invoice pipeline diagram",
+      "importance": "high",
+      "occurrences": [
+        [
+          105.8,
+          122.0
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "B08",
+      "label": "Before/after results table",
+      "importance": "high",
+      "occurrences": [
+        [
+          122.0,
+          140.0
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "B09",
+      "label": "Code slide: assertion wrapper",
+      "importance": "high",
+      "occurrences": [
+        [
+          140.0,
+          156.0
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "B10",
+      "label": "Monday actions slide",
+      "importance": "high",
+      "occurrences": [
+        [
+          156.8,
+          171.0
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "state_id": "B11",
+      "label": "Questions / contact slide",
+      "importance": "high",
+      "occurrences": [
+        [
+          171.0,
+          183.0
+        ]
+      ],
+      "note": ""
+    }
+  ],
+  "source_file": "corpus/B_slide_deck.mp4",
+  "size_bytes": 2631863
+}
